@@ -10,7 +10,7 @@ resources="$app/Contents/Resources"
 mkdir -p "$bin" "$resources/web"
 cp macos/Info.plist "$app/Contents/"
 cp macos/DMX.icns src/serial-worker.mjs "$resources/"
-cp src/web/{index.html,icon.png} "$resources/web/"
+cp -R src/web/{index.html,icon.png,brand} "$resources/web/"
 
 # Package the default fixture patch and the Node serial driver. Shows live beside the app.
 bun -e '

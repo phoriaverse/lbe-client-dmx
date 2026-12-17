@@ -21,8 +21,7 @@ import { ARTNET_PORT } from "./shared/patch";
 import { PREVIEW_PATH, type PreviewMessage, type PreviewReply, type PreviewStatus } from "./shared/preview-protocol";
 import { durationMsOf } from "./shared/show-file";
 import type { ShowLibrary } from "./shows";
-
-const webDir = path.join(process.env.LBE_LIGHTING_RESOURCES ?? import.meta.dir, "web");
+import { webAsset, webDir } from "./web-assets";
 
 interface Deps {
   config: Config;
@@ -133,7 +132,8 @@ export function startControlServer({ config, engine, output, socket, session, li
 
       if (req.method === "GET") {
         if (url.pathname === "/") return new Response(Bun.file(path.join(webDir, "index.html")), { headers: { "cache-control": "no-store" } });
-        if (url.pathname === "/icon.png") return new Response(Bun.file(path.join(webDir, "icon.png")));
+        const asset = webAsset(url.pathname);
+        if (asset) return asset;
         if (url.pathname === "/api/status") return json(status());
         // What is on the wire right now: drive levels, R G B per pixel, frame order.
         if (url.pathname === "/api/frame") {

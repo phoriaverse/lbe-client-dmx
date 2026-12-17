@@ -9,9 +9,10 @@ final class Launcher: NSObject, NSApplicationDelegate {
     let controls = WKWebView()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        controls.underPageBackgroundColor = NSColor(srgbRed: 12/255, green: 11/255, blue: 19/255, alpha: 1)
         let menu = NSMenu()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Quit SoundSpace DMX", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit SOUND SPACE DMX", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let item = NSMenuItem()
         item.submenu = appMenu
         menu.addItem(item)
@@ -37,7 +38,7 @@ final class Launcher: NSObject, NSApplicationDelegate {
             DispatchQueue.main.async {
                 if process.terminationStatus != 0 {
                     let alert = NSAlert()
-                    alert.messageText = "SoundSpace DMX could not keep running"
+                    alert.messageText = "SOUND SPACE DMX could not keep running"
                     alert.informativeText = "Check that the ENTTEC adapter is connected, Node.js is installed, and another lighting client is not using the adapter or control port."
                     alert.runModal()
                 }
@@ -46,7 +47,7 @@ final class Launcher: NSObject, NSApplicationDelegate {
         }
         do {
             try server.run()
-            window.title = "SoundSpace DMX"
+            window.title = "SOUND SPACE DMX"
             window.isReleasedWhenClosed = false
             window.contentView = controls
             window.center()

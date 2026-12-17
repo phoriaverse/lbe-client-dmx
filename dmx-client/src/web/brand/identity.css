@@ -1,0 +1,68 @@
+/* SOUND SPACE — local assets for the DMX client and editor. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("./DMSans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sporting Grotesque";
+  src: url("./SportingGrotesque-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --body: "DM Sans", system-ui, sans-serif;
+  --heading: "Sporting Grotesque", var(--body);
+  --bg: #0c0b13;
+  --panel: #191725;
+  --control: #272338;
+  --line: #41394e;
+  --text: #fff7f2;
+  --dim: #bbb6cd;
+  --peach: #ffad76;
+  --pink: #ff79df;
+  --violet: #8244ed;
+  --highlight: #ffecd6;
+  --cyan: #57e6ff;
+  --blue: #1454ff;
+  --navy: #0b1130;
+  --bad: #ff8089;
+  --spectrum: linear-gradient(105deg, var(--violet), var(--pink) 48%, var(--peach) 88%, var(--highlight));
+  /* The warm field fades to black behind the mark and below the header. */
+  --heat:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 23% 82% at 94% -25%, #ffad76b0, transparent 85%),
+    radial-gradient(ellipse 36% 105% at 86% -17%, #ff409875, transparent 83%),
+    radial-gradient(ellipse 51% 110% at 60% -30%, #8244ed94, transparent 85%);
+}
+
+body.thermal {
+  background-color: var(--bg);
+  background-image: var(--heat);
+  background-size: auto, 100% 330px, 100% 330px, 100% 330px;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  color: var(--text);
+  font: 14px/1.45 var(--body);
+}
+
+.wordmark {
+  flex: none;
+  display: block;
+  width: 120px;
+  aspect-ratio: 1385 / 524;
+  background: url("./SS_001_Light-on-Dark.png") center / contain no-repeat;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--bg);
+}

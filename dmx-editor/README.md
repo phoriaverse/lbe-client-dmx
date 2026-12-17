@@ -1,4 +1,4 @@
-# dmx-editor
+# SOUND SPACE DMX Editor
 
 Deploy a bake by copying it to the DMX client’s media directory under the journey state name, for example `seating.show`. [Playback and journey behavior](../dmx-client/README.md)
 

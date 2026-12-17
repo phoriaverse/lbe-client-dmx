@@ -3,14 +3,14 @@ body,
 #root {
   margin: 0;
   height: 100%;
-  background: #0d0e11;
+  background: var(--bg);
   overflow: hidden;
 }
 
 .app {
   display: grid;
   grid-template-columns: clamp(150px, 20vw, 260px) minmax(0, 1fr) clamp(260px, 32vw, 380px);
-  grid-template-rows: 44px 1fr;
+  grid-template-rows: 58px 1fr;
   grid-template-areas: "bar bar bar" "left view right";
   height: 100vh;
 }
@@ -20,25 +20,50 @@ body,
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 12px;
-  border-bottom: 1px solid #262a33;
-  background: #14161b;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg);
+  background-image: var(--heat);
+  overflow-x: auto;
+}
+.bar .wordmark {
+  width: 96px;
+  margin-right: 4px;
+}
+.bar h1 {
+  font: 700 14px/1.4 var(--heading);
+  white-space: nowrap;
+  margin: 0;
+}
+.bar .rig-name {
+  flex: none;
+  width: clamp(175px, 18vw, 255px);
 }
 .rig-name input {
   font-weight: 600;
-  width: 220px;
+  text-overflow: ellipsis;
+}
+.rig-detail {
+  flex: 1;
+  white-space: nowrap;
+  color: var(--highlight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar button, .bar .mantine-Badge-root {
+  flex-shrink: 0;
 }
 
 .left {
   grid-area: left;
-  border-right: 1px solid #262a33;
-  background: #14161b;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
   min-height: 0;
 }
 .right {
   grid-area: right;
-  border-left: 1px solid #262a33;
-  background: #14161b;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -77,19 +102,19 @@ body,
   border-left: 2px solid transparent;
 }
 .tree-row:hover {
-  background: #1c1f26;
+  background: var(--control);
 }
 .tree-row.selected {
-  background: #3a2a1a;
-  border-left-color: #ff9a3c;
+  background: #48213f;
+  border-left-color: var(--pink);
 }
 .tree-row.drop,
 .tree-root-drop.drop {
-  outline: 1px dashed #ff9a3c;
+  outline: 1px dashed var(--pink);
 }
 .tree-icon {
   width: 12px;
-  color: #6b7280;
+  color: #a39cb7;
   font-size: 10px;
 }
 .tree-name {
@@ -100,19 +125,19 @@ body,
 }
 .tree-badge {
   font-size: 10px;
-  color: #9ca3af;
+  color: var(--dim);
   font-variant-numeric: tabular-nums;
 }
 .tree-badge.unpatched {
-  color: #c05050;
+  color: var(--bad);
 }
 .tree-badge.group {
-  color: #6b7280;
+  color: #a39cb7;
 }
 .tree-root-drop {
   min-height: 40px;
   font-size: 11px;
-  color: #6b7280;
+  color: #a39cb7;
   padding: 8px;
 }
 
@@ -141,7 +166,7 @@ body,
   gap: 8px;
   align-items: center;
   padding: 4px 8px;
-  background: rgba(20, 22, 27, 0.85);
+  background: rgba(25, 23, 37, 0.85);
   border-radius: 6px;
 }
 .notice {
@@ -152,8 +177,8 @@ body,
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 12px;
-  background: #1f2937;
-  color: #e5e7eb;
+  background: var(--navy);
+  color: var(--text);
 }
 .notice.error {
   background: #7f1d1d;
@@ -194,7 +219,7 @@ table.links {
 table.links th {
   text-align: left;
   font-weight: 500;
-  color: #6b7280;
+  color: #a39cb7;
   font-size: 11px;
 }
 table.links td,
@@ -205,10 +230,10 @@ table.links tr {
   cursor: pointer;
 }
 table.links tbody tr:hover {
-  background: #1c1f26;
+  background: var(--control);
 }
 table.links tr.selected {
-  background: #3a2a1a;
+  background: #48213f;
 }
 .link-actions {
   white-space: nowrap;
@@ -222,17 +247,17 @@ table.links tr.selected {
   max-height: 240px;
   overflow: auto;
   font-size: 10px;
-  background: #0d0e11;
+  background: var(--bg);
   padding: 6px;
 }
 
 .tree-row.selected:not(.active) {
-  background: #2c2218;
+  background: #332037;
 }
 .marquee {
   position: absolute;
-  border: 1px solid #7aa7ff;
-  background: rgba(122, 167, 255, 0.12);
+  border: 1px solid var(--cyan);
+  background: rgba(87, 230, 255, 0.12);
   pointer-events: none;
 }
 .speed-overlay {
@@ -242,8 +267,8 @@ table.links tr.selected {
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 12px;
-  background: rgba(20, 22, 27, 0.9);
-  color: #e5e7eb;
+  background: rgba(25, 23, 37, 0.9);
+  color: var(--text);
   pointer-events: none;
 }
 .viewport-help {
@@ -251,7 +276,7 @@ table.links tr.selected {
   bottom: 48px;
   left: 8px;
   font-size: 11px;
-  color: #6b7280;
+  color: #a39cb7;
   pointer-events: none;
 }
 
@@ -261,13 +286,16 @@ table.links tr.selected {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 40px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 12px;
-  background: rgba(20, 22, 27, 0.92);
-  border-top: 1px solid #23262d;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 10px;
+  background: rgba(25, 23, 37, 0.92);
+  border-top: 1px solid var(--line);
+}
+.transport > * {
+  flex-shrink: 0;
 }
 .transport-time {
   font-variant-numeric: tabular-nums;
@@ -276,7 +304,7 @@ table.links tr.selected {
 }
 .transport-scrub {
   flex: 1;
-  min-width: 80px;
+  min-width: 74px;
 }
 .transport-name {
   white-space: nowrap;
@@ -285,11 +313,26 @@ table.links tr.selected {
   text-overflow: ellipsis;
 }
 
-/* Six tabs in the side panel: keep them on one row. */
+/* Keep all six tabs reachable when the inspector is narrow. */
 .tabs .mantine-Tabs-list {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 .tabs .mantine-Tabs-tab {
   padding: 8px 6px;
   font-size: 12.5px;
+}
+
+@media (max-width: 1500px) {
+  .transport-scrub { flex-basis: calc(100% - 210px) }
+  .transport-name { flex: 1 1 80px; min-width: 0 }
+  .viewport-help { bottom: 80px }
+}
+@media (max-width: 1050px) {
+  .bar { gap: 8px; padding: 0 10px }
+  .bar .rig-name { width: 180px }
+  .transport-name { display: none }
+}
+@media (max-width: 900px) {
+  .bar h1 { display: none }
+  .bar .wordmark { width: 80px }
 }

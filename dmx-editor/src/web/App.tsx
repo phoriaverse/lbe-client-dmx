@@ -221,14 +221,12 @@ export function App() {
   return (
     <div className="app">
       <header className="bar">
-        <Text fw={700} size="sm">
-          Lighting Editor
-        </Text>
-        <TextInput size="xs" variant="unstyled" className="rig-name" value={rig.name} onChange={(e) => edit("Rename rig", (d) => void (d.name = e.currentTarget.value), "rig.name")} />
-        <Text size="xs" c="dimmed">
+        <span className="wordmark" role="img" aria-label="SOUND SPACE" />
+        <h1>DMX Editor</h1>
+        <TextInput aria-label="Rig name" title={rig.name} size="xs" variant="unstyled" className="rig-name" value={rig.name} onChange={(e) => edit("Rename rig", (d) => void (d.name = e.currentTarget.value), "rig.name")} />
+        <Text size="xs" className="rig-detail" title={`${rigPath} · ${seq.name}`}>
           {lights.length} lights · {pixels} px · {rigPath} · {seq.name}
         </Text>
-        <div style={{ flex: 1 }} />
         <Tooltip label={snap.state === "connected" ? `Connected to ${snap.url}` : snap.error ?? "Not connected to a lighting-client"}>
           <Badge
             variant="dot"

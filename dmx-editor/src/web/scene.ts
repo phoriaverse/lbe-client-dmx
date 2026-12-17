@@ -41,8 +41,8 @@ const PICK_RADIUS = 6;
 
 const COLOURS = {
   body: new THREE.Color(0x3a4150),
-  bodySelected: new THREE.Color(0xff9a3c),
-  bodyInSelection: new THREE.Color(0xc7783a),
+  bodySelected: new THREE.Color(0xff79df),
+  bodyInSelection: new THREE.Color(0xb4539a),
   bodyUnpatched: new THREE.Color(0x6a3a3a),
   pixelOff: new THREE.Color(0x15171c),
   fixtureGuide: new THREE.Color(0xb7c6de),
@@ -139,7 +139,7 @@ export class SceneView {
     container.appendChild(this.renderer.domElement);
     const el = this.renderer.domElement;
 
-    this.scene.background = new THREE.Color(0x0d0e11);
+    this.scene.background = new THREE.Color(0x0c0b13);
 
     // A dim, even light so the room reads as a backdrop without competing with the pixels.
     this.scene.add(new THREE.HemisphereLight(0xb8c4d8, 0x20232a, 1.1));

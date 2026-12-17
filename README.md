@@ -1,4 +1,4 @@
-# LBE lighting client and editor
+# SOUND SPACE DMX Client and Editor
 
 `dmx-client/` plays clock-synchronised lighting shows and streams editor previews through
 Art-Net or an ENTTEC DMX USB Pro Mk2. `dmx-editor/` provides the 3D room/fixture editor,
@@ -18,3 +18,11 @@ For the general tools, see the [client README](dmx-client/README.md) and
 and baking needs FFmpeg/FFprobe. Each app provides `bun test` and `bun run typecheck`.
 The client's normal tests use local UDP sockets; the real-USB test is opt-in and requires
 exclusive access to the adapter.
+
+## Interface assets
+
+The [SOUND SPACE brand kit](https://app.notion.com/p/42469192f39881ef8f3ed5e80485d1f4)
+supplies the warm SS_001 wordmark for dark backgrounds. The client and editor
+share the [local stylesheet, logo, fonts and licences](dmx-client/src/web/brand/).
+The editor bundles these through its HTML entry point. The client serves them through
+[`web-assets.ts`](dmx-client/src/web-assets.ts). Both interfaces work offline.
